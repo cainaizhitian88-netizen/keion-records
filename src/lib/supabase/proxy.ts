@@ -29,9 +29,22 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
+  const isLoginPage = request.nextUrl.pathname === "/";
   const isProtected =
     request.nextUrl.pathname.startsWith("/bands") ||
     request.nextUrl.pathname.startsWith("/profile");
+
+  if (data?.claims && isLoginPage && request.method === "GET") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/bands";
+    url.search = "";
+
+    const redirectResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) =>
+      redirectResponse.cookies.set(cookie),
+    );
+    return redirectResponse;
+  }
 
   if (!data?.claims && isProtected) {
     const url = request.nextUrl.clone();
