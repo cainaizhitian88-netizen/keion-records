@@ -13,7 +13,7 @@ export default async function ProfilePage() {
   return (
     <AppShell>
       <PreviewBanner />
-      <SubpageHeader eyebrow="MY PROFILE" title="マイページ" />
+      <SubpageHeader eyebrow="MY PROFILE" title="マイページ" sticky />
       <section className="content-surface px-5 pb-9 pt-7">
         <div className="game-card p-5"><ProfileForm displayName={viewer.displayName} grade={viewer.grade} email={viewer.email} /></div>
       </section>

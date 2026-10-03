@@ -9,7 +9,7 @@ const items = [
 export function BottomNav({ active = "bands" }: { active?: "bands" | "profile" }) {
   return (
     <nav
-      className="sticky bottom-0 z-10 mt-auto grid grid-cols-2 gap-2 border-t border-[var(--line-strong)] bg-[var(--surface)] px-3 pb-[calc(9px+env(safe-area-inset-bottom))] pt-2"
+      className="sticky bottom-0 z-30 mt-auto grid shrink-0 grid-cols-2 gap-2 border-t border-[var(--line-strong)] bg-[var(--surface)] px-3 pb-[calc(9px+env(safe-area-inset-bottom))] pt-2"
       aria-label="メインナビゲーション"
     >
       {items.map(({ label, icon: Icon, href, key }) => {

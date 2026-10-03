@@ -72,14 +72,23 @@ a {
   position: relative;
   margin-inline: auto;
   display: flex;
+  height: 100dvh;
   min-height: 100dvh;
   width: 100%;
   max-width: 430px;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   border-color: var(--line-strong);
   background: var(--surface-soft);
   box-shadow: 0 20px 55px rgba(116, 45, 75, 0.16);
+}
+
+.sticky-app-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  flex: none;
 }
 
 .game-topbar {
@@ -306,6 +315,7 @@ a {
   }
 
   .app-shell {
+    height: calc(100dvh - 48px);
     min-height: calc(100dvh - 48px);
     border: 2px solid var(--line-strong);
     border-radius: 30px;

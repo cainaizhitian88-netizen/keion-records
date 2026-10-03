@@ -67,6 +67,22 @@ function formatLiveDateSchedule(dateStrings: string[]) {
   }).join("・");
 }
 
+function normalizedLiveName(liveName: string | null) {
+  return liveName?.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("ja-JP") ?? "";
+}
+
+function liveScheduleKey(liveDates: string[]) {
+  return [...new Set(liveDates)].sort().join("|");
+}
+
+function isSameLive(left: BandSummary, right: BandSummary) {
+  const leftName = normalizedLiveName(left.liveName);
+  const rightName = normalizedLiveName(right.liveName);
+
+  if (!leftName || !rightName) return left.id === right.id;
+  return leftName === rightName && liveScheduleKey(left.liveDates) === liveScheduleKey(right.liveDates);
+}
+
 function DiaryBackground() {
   return (
     <div className={styles.decorations} aria-hidden="true">
@@ -134,9 +150,14 @@ export default async function BandsPage() {
     .filter((item): item is { band: BandSummary; liveDate: string } => item.liveDate !== null)
     .sort((left, right) => left.liveDate.localeCompare(right.liveDate));
   const nextLiveEntry = upcomingBands[0] ?? null;
-  const nextLive = nextLiveEntry?.band ?? null;
-  const otherBands = nextLive ? bands.filter((band) => band.id !== nextLive.id) : bands;
-  const nextLiveMeta = nextLive ? [nextLive.liveName, nextLive.liveVenue].filter(Boolean).join(" · ") : "";
+  const nextLiveBands = nextLiveEntry
+    ? upcomingBands.filter(({ band }) => isSameLive(band, nextLiveEntry.band)).map(({ band }) => band)
+    : [];
+  const nextLive = nextLiveBands[0] ?? null;
+  const nextLiveBandIds = new Set(nextLiveBands.map((band) => band.id));
+  const otherBands = nextLive ? bands.filter((band) => !nextLiveBandIds.has(band.id)) : bands;
+  const nextLiveVenues = [...new Set(nextLiveBands.map((band) => band.liveVenue?.trim()).filter(Boolean))];
+  const nextLiveMeta = nextLive ? [nextLive.liveName, nextLiveVenues.join("・")].filter(Boolean).join(" · ") : "";
   const nextLiveSchedule = nextLive
     ? formatLiveDateSchedule(nextLive.liveDates.filter((date) => date >= today))
     : "";
@@ -147,29 +168,31 @@ export default async function BandsPage() {
       <div className={styles.pageLayer}>
         <PreviewBanner />
 
-        <div className={styles.topbar} aria-hidden="true">
-          <span>♡ KEION! RECORDS ♪</span>
-          <span>♪ ♡</span>
-        </div>
-
-        <header className={styles.header}>
-          <form action={logoutAction} className={styles.logoutForm}>
-            <button className={styles.logoutButton} type="submit" aria-label="ログアウト">
-              <LogOutIcon width={18} height={18} />
-            </button>
-          </form>
-
-          <div className={styles.titleArea}>
-            <span className={styles.titleHeart} aria-hidden="true">♡</span>
-            <h1 className={styles.title}>けいおん！レコーズ</h1>
-            <span className={styles.titleStrawberry} aria-hidden="true">🍓</span>
+        <div className="sticky-app-header">
+          <div className={styles.topbar} aria-hidden="true">
+            <span>♡ KEION! RECORDS ♪</span>
+            <span>♪ ♡</span>
           </div>
-          <p className={styles.welcome}>おかえり、{viewer.displayName}さん ♡</p>
-        </header>
+
+          <header className={styles.header}>
+            <form action={logoutAction} className={styles.logoutForm}>
+              <button className={styles.logoutButton} type="submit" aria-label="ログアウト">
+                <LogOutIcon width={18} height={18} />
+              </button>
+            </form>
+
+            <div className={styles.titleArea}>
+              <span className={styles.titleHeart} aria-hidden="true">♡</span>
+              <h1 className={styles.title}>けいおん！レコーズ</h1>
+              <span className={styles.titleStrawberry} aria-hidden="true">🍓</span>
+            </div>
+            <p className={styles.welcome}>おかえり、{viewer.displayName}さん ♡</p>
+          </header>
+        </div>
 
         <div className={styles.content}>
           {nextLive ? (
-            <article className={styles.diary} aria-labelledby="next-live-band-name">
+            <article className={styles.diary} aria-labelledby="next-live-title">
               <div className={styles.rings} aria-hidden="true">
                 <span />
                 <span />
@@ -180,37 +203,47 @@ export default async function BandsPage() {
 
               <div className={styles.diaryPage}>
                 <div className={styles.diaryHeading}>
-                  <span className={styles.nextLiveLabel}>次のライブ ♡</span>
+                  <span className={styles.nextLiveLabel} id="next-live-title">次のライブ ♡</span>
                   <span className={styles.liveDate}>出演日：{nextLiveSchedule}</span>
                 </div>
 
                 {nextLiveMeta ? <p className={styles.liveMeta}>{nextLiveMeta}</p> : null}
-                <h2 className={styles.bandName} id="next-live-band-name">{nextLive.name}</h2>
 
-                {nextLive.confirmedSongs.length ? (
-                  <div className={styles.songArea}>
-                    <span className={styles.songLabel}>♪ SONG MEMO ♡</span>
-                    <section className={styles.songMemo} aria-labelledby="song-memo-title">
-                      <span className={styles.memoHeart} aria-hidden="true">♡</span>
-                      <h3 className={styles.songMemoTitle} id="song-memo-title">ライブで演奏する曲</h3>
-                      <ol className={styles.songList}>
-                        {nextLive.confirmedSongs.map((song) => (
-                          <li className={styles.songItem} key={song.id}>
-                            <span className={styles.songNote} aria-hidden="true">♪</span>
-                            <span>{song.title}</span>
-                          </li>
-                        ))}
-                      </ol>
+                {nextLiveBands.map((band) => {
+                  const bandHeadingId = `next-live-band-${band.id}`;
+                  const songMemoTitleId = `song-memo-title-${band.id}`;
+
+                  return (
+                    <section className={styles.featuredBand} aria-labelledby={bandHeadingId} key={band.id}>
+                      <h2 className={styles.bandName} id={bandHeadingId}>{band.name}</h2>
+
+                      {band.confirmedSongs.length ? (
+                        <div className={styles.songArea}>
+                          <span className={styles.songLabel}>♪ SONG MEMO ♡</span>
+                          <section className={styles.songMemo} aria-labelledby={songMemoTitleId}>
+                            <span className={styles.memoHeart} aria-hidden="true">♡</span>
+                            <h3 className={styles.songMemoTitle} id={songMemoTitleId}>ライブで演奏する曲</h3>
+                            <ol className={styles.songList}>
+                              {band.confirmedSongs.map((song) => (
+                                <li className={styles.songItem} key={song.id}>
+                                  <span className={styles.songNote} aria-hidden="true">♪</span>
+                                  <span>{song.title}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </section>
+                        </div>
+                      ) : null}
+
+                      <Link className={styles.bandButton} href={`/bands/${band.id}`}>
+                        <span className={styles.buttonHeart} aria-hidden="true">♡</span>
+                        <span>このバンドを見る</span>
+                        <ArrowRightIcon width={17} height={17} />
+                        <span className={styles.buttonHeart} aria-hidden="true">♡</span>
+                      </Link>
                     </section>
-                  </div>
-                ) : null}
-
-                <Link className={styles.bandButton} href={`/bands/${nextLive.id}`}>
-                  <span className={styles.buttonHeart} aria-hidden="true">♡</span>
-                  <span>このバンドを見る</span>
-                  <ArrowRightIcon width={17} height={17} />
-                  <span className={styles.buttonHeart} aria-hidden="true">♡</span>
-                </Link>
+                  );
+                })}
               </div>
             </article>
           ) : (

@@ -45,38 +45,40 @@ export default async function BandDetailPage({
   return (
     <AppShell>
       <PreviewBanner />
-      <div className="game-topbar"><span>♡ KEION! RECORDS ♪</span><span>♡ ♪</span></div>
-      <header className="game-header px-5 pb-9 pt-6">
-        <div className="flex items-center justify-between">
-          <Link
-            className="game-button-soft flex h-10 items-center gap-1.5 px-3 text-sm focus:outline-none focus:ring-4 focus:ring-[var(--brand-soft)]"
-            href="/bands"
-          >
-            <ArrowLeftIcon width={18} height={18} />
-            バンド一覧
-          </Link>
-          <span className="game-chip">
-            {band.role}
-          </span>
-        </div>
+      <div className="sticky-app-header">
+        <div className="game-topbar"><span>♡ KEION! RECORDS ♪</span><span>♡ ♪</span></div>
+        <header className="game-header px-5 pb-9 pt-6">
+          <div className="flex items-center justify-between">
+            <Link
+              className="game-button-soft flex h-10 items-center gap-1.5 px-3 text-sm focus:outline-none focus:ring-4 focus:ring-[var(--brand-soft)]"
+              href="/bands"
+            >
+              <ArrowLeftIcon width={18} height={18} />
+              バンド一覧
+            </Link>
+            <span className="game-chip">
+              {band.role}
+            </span>
+          </div>
 
-        <div className="mt-8 flex items-start gap-4">
-          <span className="game-icon-tile flex h-14 w-14 shrink-0 items-center justify-center">
-            <MusicIcon width={25} height={25} />
-          </span>
-          <div className="min-w-0">
-            <p className="pixel-label text-[11px]">♪ BAND DETAIL ♡</p>
-            <h1 className="brand-title mt-1 truncate text-[26px] text-[var(--brand-strong)]">{band.name}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted)]">
-              <UsersIcon width={16} height={16} />
-              <span>{band.memberCount}人</span>
-              <span aria-hidden="true">·</span>
-              <span>パート：{band.myInstrument}</span>
+          <div className="mt-8 flex items-start gap-4">
+            <span className="game-icon-tile flex h-14 w-14 shrink-0 items-center justify-center">
+              <MusicIcon width={25} height={25} />
+            </span>
+            <div className="min-w-0">
+              <p className="pixel-label text-[11px]">♪ BAND DETAIL ♡</p>
+              <h1 className="brand-title mt-1 truncate text-[26px] text-[var(--brand-strong)]">{band.name}</h1>
+              <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted)]">
+                <UsersIcon width={16} height={16} />
+                <span>{band.memberCount}人</span>
+                <span aria-hidden="true">·</span>
+                <span>パート：{band.myInstrument}</span>
+              </div>
             </div>
           </div>
-        </div>
-        {band.description ? <p className="mt-5 text-sm leading-6 text-[var(--muted)]">{band.description}</p> : null}
-      </header>
+          {band.description ? <p className="mt-5 text-sm leading-6 text-[var(--muted)]">{band.description}</p> : null}
+        </header>
+      </div>
 
       <div className="content-surface px-5 pb-8 pt-7">
         {pageError ? <p className="mb-5 rounded-[14px] border border-[#efbfd0] bg-[#fff1f5] px-4 py-3 text-sm text-[var(--danger)]" role="alert">{pageError}</p> : null}
