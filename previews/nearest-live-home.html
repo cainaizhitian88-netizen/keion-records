@@ -1,0 +1,366 @@
+<div id="keion-nearest-live-preview">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700&display=swap');
+
+    #keion-nearest-live-preview {
+      --kr-bg: #fff5f9;
+      --kr-surface: #fffdfd;
+      --kr-pink: #e783ad;
+      --kr-pink-deep: #a94270;
+      --kr-pink-soft: #f9d9e7;
+      --kr-pink-pale: #fff0f6;
+      --kr-line: #eec1d4;
+      --kr-ink: #553342;
+      --kr-muted: #846775;
+      --kr-shadow: rgba(164, 66, 111, 0.16);
+      display: grid;
+      place-items: start center;
+      width: 100%;
+      padding: 10px 0;
+      font-family: "Zen Maru Gothic", sans-serif;
+      color: var(--kr-ink);
+      box-sizing: border-box;
+    }
+
+    #keion-nearest-live-preview * { box-sizing: border-box; }
+
+    #keion-nearest-live-preview .kr-phone {
+      width: min(100%, 390px);
+      overflow: hidden;
+      border: 2px solid var(--kr-line);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle, rgba(231,131,173,.18) 1.2px, transparent 1.2px) 0 0 / 14px 14px,
+        var(--kr-bg);
+      box-shadow: 0 16px 40px var(--kr-shadow);
+    }
+
+    #keion-nearest-live-preview .kr-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--kr-pink-deep);
+      color: #fff8fb;
+      font-family: "DotGothic16", monospace;
+      letter-spacing: .04em;
+    }
+
+    #keion-nearest-live-preview .kr-header { padding: 22px 20px 16px; }
+
+    #keion-nearest-live-preview .kr-brand {
+      margin: 0;
+      font-family: "DotGothic16", monospace;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--kr-pink-deep);
+      text-shadow: 2px 2px 0 var(--kr-pink-soft);
+    }
+
+    #keion-nearest-live-preview .kr-welcome {
+      margin: 7px 0 0;
+      color: var(--kr-muted);
+      font-size: 13px;
+    }
+
+    #keion-nearest-live-preview .kr-content { padding: 0 16px 18px; }
+
+    #keion-nearest-live-preview .kr-live-card {
+      overflow: hidden;
+      border: 1px solid var(--kr-line);
+      border-radius: 20px;
+      background: var(--kr-surface);
+      box-shadow: 0 7px 0 var(--kr-pink-soft);
+    }
+
+    #keion-nearest-live-preview .kr-live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--kr-pink-pale);
+      border-bottom: 1px solid var(--kr-line);
+    }
+
+    #keion-nearest-live-preview .kr-pixel-label {
+      margin: 0;
+      font-family: "DotGothic16", monospace;
+      color: var(--kr-pink-deep);
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+
+    #keion-nearest-live-preview .kr-live-date {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--kr-pink-deep);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    #keion-nearest-live-preview .kr-live-body { padding: 18px 16px 17px; }
+
+    #keion-nearest-live-preview .kr-event {
+      margin: 0 0 5px;
+      color: var(--kr-muted);
+      font-size: 12px;
+    }
+
+    #keion-nearest-live-preview .kr-band-name {
+      margin: 0;
+      font-family: "DotGothic16", monospace;
+      font-size: 23px;
+      line-height: 1.35;
+      color: var(--kr-ink);
+    }
+
+    #keion-nearest-live-preview .kr-song-heading {
+      margin: 17px 0 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--kr-pink-deep);
+    }
+
+    #keion-nearest-live-preview .kr-songs {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #keion-nearest-live-preview .kr-song {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 13px;
+      background: var(--kr-pink-pale);
+      font-size: 14px;
+    }
+
+    #keion-nearest-live-preview .kr-song-number {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--kr-pink-soft);
+      color: var(--kr-pink-deep);
+      font-family: "DotGothic16", monospace;
+      font-size: 11px;
+    }
+
+    #keion-nearest-live-preview .kr-primary,
+    #keion-nearest-live-preview .kr-others-button {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 15px;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 700;
+    }
+
+    #keion-nearest-live-preview .kr-primary {
+      margin-top: 14px;
+      border: 1px solid var(--kr-pink-deep);
+      background: var(--kr-pink);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--kr-pink-deep);
+    }
+
+    #keion-nearest-live-preview .kr-secondary-area { margin-top: 24px; }
+
+    #keion-nearest-live-preview .kr-others-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 14px;
+      border: 1px solid var(--kr-line);
+      background: var(--kr-surface);
+      color: var(--kr-ink);
+    }
+
+    #keion-nearest-live-preview .kr-others-count {
+      color: var(--kr-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    #keion-nearest-live-preview .kr-chevron { color: var(--kr-pink-deep); }
+
+    #keion-nearest-live-preview .kr-other-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    #keion-nearest-live-preview .kr-other-band {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 62px;
+      padding: 10px 12px;
+      border: 1px solid var(--kr-line);
+      border-radius: 15px;
+      background: var(--kr-surface);
+      color: var(--kr-ink);
+      text-align: left;
+    }
+
+    #keion-nearest-live-preview .kr-band-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: 13px;
+      background: var(--kr-pink-soft);
+      color: var(--kr-pink-deep);
+      font-size: 18px;
+    }
+
+    #keion-nearest-live-preview .kr-other-copy { min-width: 0; flex: 1; }
+    #keion-nearest-live-preview .kr-other-name { display: block; font-family: "DotGothic16", monospace; font-size: 16px; }
+    #keion-nearest-live-preview .kr-other-meta { display: block; margin-top: 3px; color: var(--kr-muted); font-size: 11px; }
+
+    #keion-nearest-live-preview .kr-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--kr-line);
+      background: var(--kr-surface);
+    }
+
+    #keion-nearest-live-preview .kr-nav button {
+      min-height: 58px;
+      border: 0;
+      background: transparent;
+      color: var(--kr-muted);
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #keion-nearest-live-preview .kr-nav button[aria-current="page"] { color: var(--kr-pink-deep); }
+    #keion-nearest-live-preview [hidden] { display: none !important; }
+
+    @media (max-width: 380px) {
+      #keion-nearest-live-preview { padding: 0; }
+      #keion-nearest-live-preview .kr-phone { border-radius: 20px; }
+      #keion-nearest-live-preview .kr-header { padding-inline: 17px; }
+      #keion-nearest-live-preview .kr-content { padding-inline: 13px; }
+    }
+  </style>
+
+  <section class="kr-phone" aria-label="けいおん！レコーズのトップ画面プレビュー">
+    <div class="kr-topbar"><span>♡ KEION! RECORDS ♪</span><span>♡ ♪</span></div>
+
+    <header class="kr-header">
+      <h1 class="kr-brand">けいおん！レコーズ</h1>
+      <p class="kr-welcome">おかえり、さくらちゃん ♡</p>
+    </header>
+
+    <main class="kr-content">
+      <article class="kr-live-card">
+        <div class="kr-live-head">
+          <p class="kr-pixel-label">♪ NEXT LIVE ♡</p>
+          <time class="kr-live-date" datetime="2027-04-17">4.17 SAT</time>
+        </div>
+        <div class="kr-live-body">
+          <p class="kr-event" data-live-detail>KCL 新歓ライブ · 学生ホール</p>
+          <h2 class="kr-band-name">Midnight Echoes</h2>
+
+          <p class="kr-song-heading">♪ このライブでやる曲</p>
+          <ol class="kr-songs">
+            <li class="kr-song"><span class="kr-song-number">1</span><span>風吹けば恋</span></li>
+            <li class="kr-song"><span class="kr-song-number">2</span><span>拝啓、少年よ</span></li>
+          </ol>
+
+          <button class="kr-primary cursor-interaction" type="button">このバンドを見る</button>
+        </div>
+      </article>
+
+      <div class="kr-secondary-area">
+        <button class="kr-others-button cursor-interaction" id="kr-others-toggle" type="button" aria-expanded="false" aria-controls="kr-other-bands">
+          <span>その他のバンド</span>
+          <span><span class="kr-others-count">1バンド</span> <span class="kr-chevron" aria-hidden="true">＋</span></span>
+        </button>
+
+        <div class="kr-other-list" id="kr-other-bands" hidden>
+          <button class="kr-other-band cursor-interaction" type="button">
+            <span class="kr-band-icon" aria-hidden="true">♪</span>
+            <span class="kr-other-copy">
+              <span class="kr-other-name">Blue Notes</span>
+              <span class="kr-other-meta">自分の担当：キーボード</span>
+            </span>
+            <span class="kr-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="kr-nav" aria-label="メインナビゲーション">
+      <button class="cursor-interaction" aria-current="page" type="button">♪ ホーム</button>
+      <button class="cursor-interaction" type="button">♡ マイページ</button>
+    </nav>
+  </section>
+
+  <script>
+    (() => {
+      const root = document.getElementById('keion-nearest-live-preview');
+      const toggle = root.querySelector('#kr-others-toggle');
+      const list = root.querySelector('#kr-other-bands');
+      const chevron = toggle.querySelector('.kr-chevron');
+      const savedState = window.openai?.widgetState?.privateContent ?? {};
+      const state = { showLiveDetails: true, density: 'comfortable' };
+
+      function setOtherBandsExpanded(expanded) {
+        toggle.setAttribute('aria-expanded', String(expanded));
+        list.hidden = !expanded;
+        chevron.textContent = expanded ? '−' : '＋';
+      }
+
+      setOtherBandsExpanded(savedState.otherBandsExpanded === true);
+
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        setOtherBandsExpanded(!expanded);
+        if (window.openai?.setWidgetState) {
+          window.openai.setWidgetState({
+            modelContent: { otherBandsExpanded: !expanded },
+            privateContent: { otherBandsExpanded: !expanded }
+          }).catch(() => {});
+        }
+      });
+
+      function renderTweaks() {
+        root.querySelectorAll('[data-live-detail]').forEach((element) => {
+          element.hidden = !state.showLiveDetails;
+        });
+        root.querySelector('.kr-live-body').style.padding = state.density === 'compact' ? '14px' : '18px 16px 17px';
+      }
+
+      window.addEventListener('openai:set_globals', (event) => {
+        const restored = event.detail?.globals?.widgetState?.privateContent;
+        if (restored && typeof restored.otherBandsExpanded === 'boolean') {
+          setOtherBandsExpanded(restored.otherBandsExpanded);
+        }
+      });
+
+      renderTweaks();
+      if (globalThis.Tweak) {
+        const tweak = new Tweak({ container: root.querySelector('.kr-phone'), onChange: renderTweaks });
+        tweak.addToggle(state, 'showLiveDetails', { label: 'ライブ名・会場を表示', reference: 'home.showLiveDetails' });
+        tweak.addSelect(state, 'density', { label: '情報の間隔', options: [
+          { label: 'ゆったり', value: 'comfortable' },
+          { label: 'コンパクト', value: 'compact' }
+        ], reference: 'home.density' });
+      }
+    })();
+  </script>
+</div>

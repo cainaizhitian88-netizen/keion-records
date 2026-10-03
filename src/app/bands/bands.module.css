@@ -1,0 +1,697 @@
+.homeShell {
+  --diary-pink: #ec6ca8;
+  --diary-pink-deep: #d94f91;
+  --diary-pink-vivid: #f15fa2;
+  --diary-pink-soft: #ffd8e8;
+  --diary-pink-pale: #fff1f7;
+  --diary-cream: #fffafc;
+  --diary-ink: #8d4167;
+  --diary-muted: #a56b88;
+  isolation: isolate;
+  border-color: #efafd0;
+  background:
+    radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.94), transparent 30%),
+    radial-gradient(circle at 15% 32%, rgba(255, 216, 234, 0.76), transparent 34%),
+    radial-gradient(circle at 88% 68%, rgba(255, 229, 240, 0.9), transparent 31%),
+    linear-gradient(160deg, #fff8fc 0%, #ffeaf4 56%, #fff3f8 100%);
+  color: var(--diary-ink);
+}
+
+.pageLayer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+}
+
+.decorations {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decorations::before,
+.decorations::after {
+  position: absolute;
+  border: 2px solid rgba(242, 143, 188, 0.27);
+  border-radius: 999px;
+  content: "";
+  filter: blur(1px);
+}
+
+.decorations::before {
+  top: 152px;
+  left: -88px;
+  width: 270px;
+  height: 94px;
+  transform: rotate(-18deg);
+}
+
+.decorations::after {
+  right: -110px;
+  bottom: 165px;
+  width: 310px;
+  height: 112px;
+  transform: rotate(20deg);
+}
+
+.neonMotif,
+.emojiMotif {
+  position: absolute;
+  opacity: 0.5;
+  color: #f28fbc;
+  user-select: none;
+}
+
+.neonMotif {
+  font-family: "DotGothic16", monospace;
+  font-size: 42px;
+  line-height: 1;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 9px rgba(244, 130, 182, 0.72),
+    0 0 20px rgba(255, 193, 220, 0.9);
+}
+
+.emojiMotif {
+  font-size: 35px;
+  filter: grayscale(1) sepia(0.22) saturate(4) hue-rotate(285deg) brightness(1.08);
+  text-shadow: 0 0 12px rgba(244, 143, 187, 0.64);
+}
+
+.noteOne { top: 144px; left: 17px; transform: rotate(-12deg); }
+.noteTwo { top: 44%; right: 18px; transform: rotate(13deg); }
+.noteThree { bottom: 128px; left: 24px; transform: rotate(-9deg); }
+.heartOne { top: 260px; right: 19px; transform: rotate(9deg); }
+.heartTwo { top: 62%; left: 15px; transform: rotate(-11deg); }
+.heartThree { right: 24px; bottom: 52px; transform: rotate(12deg); }
+.strawberryOne { top: 112px; right: 50px; transform: rotate(13deg); }
+.strawberryTwo { bottom: 250px; left: 40px; transform: rotate(-12deg); }
+.guitar { top: 340px; left: 12px; transform: rotate(-22deg); }
+.microphone { top: 52%; right: 12px; transform: rotate(18deg); }
+.drum { right: 38px; bottom: 330px; transform: rotate(8deg); }
+.headphones { bottom: 80px; left: 70px; transform: rotate(-10deg); }
+
+.topbar {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(235, 137, 182, 0.5);
+  background: rgba(255, 231, 242, 0.86);
+  padding: 7px 16px;
+  color: #de609c;
+  font-family: "DotGothic16", monospace;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  backdrop-filter: blur(8px);
+}
+
+.header {
+  position: relative;
+  border-bottom: 1px solid rgba(239, 166, 201, 0.62);
+  background: rgba(255, 247, 251, 0.79);
+  padding: 25px 54px 19px 22px;
+  text-align: center;
+  backdrop-filter: blur(7px);
+}
+
+.logoutForm {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 14px;
+}
+
+.logoutButton {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #f1afd0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--diary-pink-deep);
+  box-shadow: 0 3px 0 rgba(234, 129, 178, 0.22);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.logoutButton:hover {
+  transform: translateY(-1px);
+}
+
+.logoutButton:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.titleArea {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--diary-pink-vivid);
+  font-family: "DotGothic16", "Yu Gothic", monospace;
+  font-size: clamp(26px, 7.7vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.38;
+  paint-order: stroke fill;
+  -webkit-font-smoothing: none;
+  -webkit-text-stroke: 5px #fffafd;
+  text-shadow:
+    3px 3px 0 #f4a4c9,
+    5px 5px 0 rgba(232, 122, 173, 0.24),
+    0 0 14px rgba(255, 167, 207, 0.45);
+}
+
+.titleHeart,
+.titleStrawberry {
+  position: absolute;
+  z-index: 2;
+  user-select: none;
+}
+
+.titleHeart {
+  top: -15px;
+  left: -15px;
+  color: #f087b8;
+  font-family: "DotGothic16", monospace;
+  font-size: 22px;
+  transform: rotate(-12deg);
+  text-shadow: 0 0 8px white;
+}
+
+.titleStrawberry {
+  right: -27px;
+  bottom: -4px;
+  font-size: 25px;
+  filter: grayscale(1) sepia(0.22) saturate(4) hue-rotate(285deg) brightness(1.08);
+  transform: rotate(11deg);
+}
+
+.welcome {
+  margin: 11px 0 0;
+  color: var(--diary-muted);
+  font-size: 12px;
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  padding: 26px 20px 34px;
+}
+
+.diary {
+  position: relative;
+  padding-left: 22px;
+}
+
+.rings {
+  position: absolute;
+  z-index: 3;
+  top: 53px;
+  bottom: 43px;
+  left: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.rings span {
+  display: block;
+  width: 39px;
+  height: 11px;
+  border: 2px solid #e890ba;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0 38%, #ffd7e8 40% 100%);
+  box-shadow: 0 2px 0 rgba(216, 85, 145, 0.18);
+}
+
+.diaryPage {
+  position: relative;
+  min-height: 440px;
+  overflow: visible;
+  border: 2px solid #efacd0;
+  border-radius: 13px 24px 24px 13px;
+  background:
+    linear-gradient(90deg, transparent 0 32px, rgba(242, 148, 191, 0.34) 33px 34px, transparent 35px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(238, 173, 203, 0.23) 32px 33px),
+    rgba(255, 252, 253, 0.97);
+  padding: 23px 20px 24px 49px;
+  box-shadow:
+    6px 7px 0 rgba(244, 178, 208, 0.42),
+    0 16px 35px rgba(178, 76, 123, 0.12);
+}
+
+.diaryPage::after {
+  position: absolute;
+  right: 11px;
+  bottom: 8px;
+  color: rgba(237, 126, 177, 0.24);
+  content: "♡ ♪ ♡";
+  font-family: "DotGothic16", monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.diaryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nextLiveLabel {
+  color: var(--diary-pink-deep);
+  font-family: "DotGothic16", monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.liveDate {
+  flex: none;
+  max-width: 100%;
+  border: 1px solid #f0a9ca;
+  border-radius: 999px;
+  background: #ffe4ef;
+  padding: 5px 10px;
+  color: var(--diary-pink-deep);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.liveMeta {
+  margin: 19px 0 0;
+  color: var(--diary-muted);
+  font-size: 11px;
+}
+
+.bandName {
+  margin: 4px 0 0;
+  color: #c94d88;
+  font-family: "DotGothic16", monospace;
+  font-size: 26px;
+  line-height: 1.35;
+  text-shadow: 2px 2px 0 #ffd5e7;
+}
+
+.songArea {
+  position: relative;
+  margin-top: 30px;
+}
+
+.songLabel {
+  position: absolute;
+  z-index: 2;
+  top: -17px;
+  left: 12px;
+  transform: rotate(-2deg);
+  border: 1px solid #eda4c6;
+  border-radius: 9px;
+  background: #ffe0ed;
+  padding: 5px 11px;
+  color: #d95895;
+  font-family: "DotGothic16", monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 rgba(239, 149, 191, 0.32);
+}
+
+.songMemo {
+  position: relative;
+  transform: rotate(0.6deg);
+  border: 1px solid #efabc9;
+  border-radius: 15px 20px 17px 13px;
+  background:
+    radial-gradient(circle at 8px 8px, rgba(244, 158, 197, 0.16) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    #fff1f6;
+  padding: 28px 17px 15px;
+  box-shadow: 3px 4px 0 rgba(239, 157, 195, 0.28);
+}
+
+.memoHeart {
+  position: absolute;
+  z-index: 3;
+  top: -15px;
+  right: 18px;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  transform: rotate(8deg);
+  border: 2px solid #f29ac2;
+  border-radius: 50% 48% 52% 45%;
+  background: #ffd8e8;
+  color: #dc5f99;
+  font-family: "DotGothic16", monospace;
+  font-size: 21px;
+  box-shadow: 2px 3px 0 rgba(218, 85, 145, 0.22);
+}
+
+.songMemoTitle {
+  margin: 0 0 10px;
+  color: var(--diary-pink-deep);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 0;
+}
+
+.songList {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.songItem {
+  display: flex;
+  min-height: 37px;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px dashed rgba(218, 105, 157, 0.32);
+  color: #8c4265;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.songItem:last-child {
+  border-bottom: 0;
+}
+
+.songNote {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffd5e6;
+  color: #d95592;
+  font-family: "DotGothic16", monospace;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.bandButton {
+  display: flex;
+  min-height: 51px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  border: 2px solid #ee93bc;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff7fb 0 12%, #ffd7e8 13% 100%);
+  color: #cc4c88;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    0 5px 0 #efa0c4,
+    inset 0 2px 0 #fff;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.bandButton:hover {
+  transform: translateY(-2px);
+}
+
+.bandButton:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 0 #fff;
+}
+
+.buttonHeart {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #f09dc3;
+  border-radius: 50%;
+  background: #fff6fa;
+  color: #e2649f;
+  font-family: "DotGothic16", monospace;
+  font-size: 16px;
+}
+
+.noLive,
+.otherBandsSummary,
+.otherBandCard,
+.emptyOtherBands,
+.softButton {
+  border: 1px solid #efa8c9;
+  background: rgba(255, 251, 253, 0.94);
+  box-shadow: 3px 4px 0 rgba(239, 151, 193, 0.25);
+}
+
+.noLive {
+  border-radius: 22px;
+  padding: 34px 25px;
+  text-align: center;
+}
+
+.noLiveIcon {
+  margin-inline: auto;
+  color: var(--diary-pink-vivid);
+}
+
+.noLive h2 {
+  margin: 14px 0 0;
+  color: #cc4e89;
+  font-size: 18px;
+}
+
+.noLive p {
+  margin: 10px 0 0;
+  color: var(--diary-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.otherBands {
+  margin-top: 24px;
+}
+
+.otherBandsSummary {
+  display: flex;
+  min-height: 55px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 12px 16px;
+  color: #c94f89;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.otherBandsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.bandCount {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--diary-muted);
+  font-size: 10px;
+}
+
+.openIcon,
+.closeIcon {
+  color: var(--diary-pink-deep);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.closeIcon {
+  display: none;
+}
+
+.otherBands[open] .openIcon {
+  display: none;
+}
+
+.otherBands[open] .closeIcon {
+  display: inline;
+}
+
+.otherBandsList {
+  display: grid;
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.otherBandCard {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 11px 14px;
+  color: var(--diary-ink);
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.otherBandCard:hover {
+  transform: translateY(-2px);
+}
+
+.musicTile {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #efacd0;
+  border-radius: 14px;
+  background: #ffedf5;
+  color: #d95492;
+}
+
+.otherBandText {
+  min-width: 0;
+  flex: 1;
+}
+
+.otherBandName,
+.otherBandMeta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.otherBandName {
+  color: #c94e89;
+  font-family: "DotGothic16", monospace;
+  font-size: 15px;
+}
+
+.otherBandMeta {
+  margin-top: 5px;
+  color: var(--diary-muted);
+  font-size: 10px;
+}
+
+.arrowIcon {
+  flex: none;
+  color: var(--diary-pink-deep);
+}
+
+.emptyOtherBands {
+  margin: 0;
+  border-style: dashed;
+  border-radius: 16px;
+  padding: 20px 14px;
+  color: var(--diary-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.quickActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 26px;
+}
+
+.softButton {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 17px;
+  color: #ca4e89;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.softButton:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 380px) {
+  .header {
+    padding-right: 48px;
+    padding-left: 15px;
+  }
+
+  .title {
+    font-size: 24px;
+    -webkit-text-stroke-width: 4px;
+  }
+
+  .titleHeart {
+    left: -8px;
+  }
+
+  .titleStrawberry {
+    right: -20px;
+    font-size: 21px;
+  }
+
+  .content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .diary {
+    padding-left: 16px;
+  }
+
+  .diaryPage {
+    padding-right: 15px;
+    padding-left: 40px;
+  }
+
+  .rings span {
+    width: 31px;
+  }
+
+  .diaryHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bandButton {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .buttonHeart {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoutButton,
+  .bandButton,
+  .otherBandCard,
+  .softButton {
+    transition: none;
+  }
+}
