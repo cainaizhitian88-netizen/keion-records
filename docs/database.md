@@ -22,6 +22,7 @@
 | auth_user_id | 認証サービス上の利用者ID |
 | display_name | 表示名 |
 | grade | 学年。マイページでは `1回生` から `7回生` のいずれか |
+| theme_color | 利用者が選んだテーマカラー。`pink`・`green`・`orange`・`purple`・`blue`・`gray` のいずれか。初期値は `pink` |
 | created_at | 作成日時 |
 | updated_at | 更新日時 |
 
@@ -73,6 +74,8 @@
 | spotify_url | Spotifyの曲ページURL。任意 |
 | sort_order | 一覧での表示順 |
 | created_at | 作成日時 |
+
+`sort_order` は0から始まる連番として保存する。代表者が曲順を保存するときは、対象バンドの曲IDが過不足なく揃っていることを確認してから、1回のトランザクションですべて更新する。新しく追加した曲は現在の最後へ追加する。
 
 ### song_suggestions
 

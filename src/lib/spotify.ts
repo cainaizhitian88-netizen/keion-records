@@ -25,8 +25,3 @@ export function normalizeSpotifyTrackUrl(input: string): string | null {
   const trackId = getSpotifyTrackId(input);
   return trackId ? `https://open.spotify.com/track/${trackId}` : null;
 }
-
-export function getSpotifyEmbedUrl(input: string): string | null {
-  const trackId = getSpotifyTrackId(input);
-  return trackId ? `https://open.spotify.com/embed/track/${trackId}` : null;
-}

@@ -1,19 +1,19 @@
 .homeShell {
-  --diary-pink: #ec6ca8;
-  --diary-pink-deep: #d94f91;
-  --diary-pink-vivid: #f15fa2;
-  --diary-pink-soft: #ffd8e8;
-  --diary-pink-pale: #fff1f7;
-  --diary-cream: #fffafc;
-  --diary-ink: #8d4167;
-  --diary-muted: #a56b88;
+  --diary-pink: var(--brand);
+  --diary-pink-deep: var(--brand-strong);
+  --diary-pink-vivid: var(--brand);
+  --diary-pink-soft: var(--brand-soft);
+  --diary-pink-pale: var(--brand-pale);
+  --diary-cream: var(--surface);
+  --diary-ink: var(--ink);
+  --diary-muted: var(--muted);
   isolation: isolate;
-  border-color: #efafd0;
+  border-color: var(--line);
   background:
     radial-gradient(circle at 50% 4%, rgba(255, 255, 255, 0.94), transparent 30%),
-    radial-gradient(circle at 15% 32%, rgba(255, 216, 234, 0.76), transparent 34%),
-    radial-gradient(circle at 88% 68%, rgba(255, 229, 240, 0.9), transparent 31%),
-    linear-gradient(160deg, #fff8fc 0%, #ffeaf4 56%, #fff3f8 100%);
+    radial-gradient(circle at 15% 32%, color-mix(in srgb, var(--brand-soft) 76%, transparent), transparent 34%),
+    radial-gradient(circle at 88% 68%, color-mix(in srgb, var(--brand-pale) 90%, transparent), transparent 31%),
+    linear-gradient(160deg, var(--surface) 0%, var(--canvas) 56%, var(--brand-pale) 100%);
   color: var(--diary-ink);
 }
 
@@ -36,7 +36,7 @@
 .decorations::before,
 .decorations::after {
   position: absolute;
-  border: 2px solid rgba(242, 143, 188, 0.27);
+  border: 2px solid color-mix(in srgb, var(--brand) 27%, transparent);
   border-radius: 999px;
   content: "";
   filter: blur(1px);
@@ -62,7 +62,7 @@
 .emojiMotif {
   position: absolute;
   opacity: 0.5;
-  color: #f28fbc;
+  color: var(--diary-pink);
   user-select: none;
 }
 
@@ -72,14 +72,14 @@
   line-height: 1;
   text-shadow:
     0 0 3px #fff,
-    0 0 9px rgba(244, 130, 182, 0.72),
-    0 0 20px rgba(255, 193, 220, 0.9);
+    0 0 9px color-mix(in srgb, var(--brand) 72%, transparent),
+    0 0 20px color-mix(in srgb, var(--brand-soft) 90%, transparent);
 }
 
 .emojiMotif {
   font-size: 35px;
-  filter: grayscale(1) sepia(0.22) saturate(4) hue-rotate(285deg) brightness(1.08);
-  text-shadow: 0 0 12px rgba(244, 143, 187, 0.64);
+  filter: var(--emoji-filter);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--brand) 64%, transparent);
 }
 
 .noteOne { top: 144px; left: 17px; transform: rotate(-12deg); }
@@ -97,24 +97,24 @@
 
 .topbar {
   display: flex;
-  min-height: 36px;
+  min-height: 24px;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(235, 137, 182, 0.5);
-  background: rgba(255, 231, 242, 0.86);
-  padding: 7px 16px;
-  color: #de609c;
+  border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 50%, transparent);
+  background: color-mix(in srgb, var(--brand-soft) 86%, transparent);
+  padding: 3px 12px;
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 0.07em;
   backdrop-filter: blur(8px);
 }
 
 .header {
   position: relative;
-  border-bottom: 1px solid rgba(239, 166, 201, 0.62);
-  background: rgba(255, 247, 251, 0.79);
-  padding: 25px 54px 19px 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+  background: color-mix(in srgb, var(--surface) 79%, transparent);
+  padding: 7px 48px 7px 16px;
   text-align: center;
   backdrop-filter: blur(7px);
 }
@@ -122,20 +122,20 @@
 .logoutForm {
   position: absolute;
   z-index: 2;
-  top: 18px;
-  right: 14px;
+  top: 5px;
+  right: 10px;
 }
 
 .logoutButton {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   place-items: center;
-  border: 1px solid #f1afd0;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.84);
   color: var(--diary-pink-deep);
-  box-shadow: 0 3px 0 rgba(234, 129, 178, 0.22);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 22%, transparent);
   cursor: pointer;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
@@ -161,17 +161,17 @@
   margin: 0;
   color: var(--diary-pink-vivid);
   font-family: "DotGothic16", "Yu Gothic", monospace;
-  font-size: clamp(26px, 7.7vw, 34px);
+  font-size: clamp(20px, 5.7vw, 24px);
   font-weight: 400;
   letter-spacing: 0.015em;
-  line-height: 1.38;
+  line-height: 1.25;
   paint-order: stroke fill;
   -webkit-font-smoothing: none;
-  -webkit-text-stroke: 5px #fffafd;
+  -webkit-text-stroke: 3px var(--surface);
   text-shadow:
-    3px 3px 0 #f4a4c9,
-    5px 5px 0 rgba(232, 122, 173, 0.24),
-    0 0 14px rgba(255, 167, 207, 0.45);
+    3px 3px 0 var(--pixel-shadow),
+    5px 5px 0 color-mix(in srgb, var(--brand) 24%, transparent),
+    0 0 14px color-mix(in srgb, var(--brand-soft) 45%, transparent);
 }
 
 .titleHeart,
@@ -182,27 +182,28 @@
 }
 
 .titleHeart {
-  top: -15px;
-  left: -15px;
-  color: #f087b8;
+  top: -8px;
+  left: -12px;
+  color: var(--diary-pink);
   font-family: "DotGothic16", monospace;
-  font-size: 22px;
+  font-size: 16px;
   transform: rotate(-12deg);
   text-shadow: 0 0 8px white;
 }
 
 .titleStrawberry {
-  right: -27px;
-  bottom: -4px;
-  font-size: 25px;
-  filter: grayscale(1) sepia(0.22) saturate(4) hue-rotate(285deg) brightness(1.08);
+  right: -20px;
+  bottom: -2px;
+  font-size: 18px;
+  filter: var(--emoji-filter);
   transform: rotate(11deg);
 }
 
 .welcome {
-  margin: 11px 0 0;
+  margin: 2px 0 0;
   color: var(--diary-muted);
-  font-size: 12px;
+  font-size: 10px;
+  line-height: 1.2;
 }
 
 .content {
@@ -231,33 +232,33 @@
   display: block;
   width: 39px;
   height: 11px;
-  border: 2px solid #e890ba;
+  border: 2px solid var(--line-strong);
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff 0 38%, #ffd7e8 40% 100%);
-  box-shadow: 0 2px 0 rgba(216, 85, 145, 0.18);
+  background: linear-gradient(180deg, #fff 0 38%, var(--brand-soft) 40% 100%);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--brand-strong) 18%, transparent);
 }
 
 .diaryPage {
   position: relative;
   min-height: 440px;
   overflow: visible;
-  border: 2px solid #efacd0;
+  border: 2px solid var(--line);
   border-radius: 13px 24px 24px 13px;
   background:
-    linear-gradient(90deg, transparent 0 32px, rgba(242, 148, 191, 0.34) 33px 34px, transparent 35px),
-    repeating-linear-gradient(180deg, transparent 0 31px, rgba(238, 173, 203, 0.23) 32px 33px),
-    rgba(255, 252, 253, 0.97);
+    linear-gradient(90deg, transparent 0 32px, color-mix(in srgb, var(--brand) 34%, transparent) 33px 34px, transparent 35px),
+    repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--line) 23%, transparent) 32px 33px),
+    color-mix(in srgb, var(--surface) 97%, transparent);
   padding: 23px 20px 24px 49px;
   box-shadow:
-    6px 7px 0 rgba(244, 178, 208, 0.42),
-    0 16px 35px rgba(178, 76, 123, 0.12);
+    6px 7px 0 color-mix(in srgb, var(--brand-soft) 42%, transparent),
+    0 16px 35px color-mix(in srgb, var(--brand-strong) 12%, transparent);
 }
 
 .diaryPage::after {
   position: absolute;
   right: 11px;
   bottom: 8px;
-  color: rgba(237, 126, 177, 0.24);
+  color: color-mix(in srgb, var(--brand) 24%, transparent);
   content: "♡ ♪ ♡";
   font-family: "DotGothic16", monospace;
   font-size: 12px;
@@ -282,9 +283,9 @@
 .liveDate {
   flex: none;
   max-width: 100%;
-  border: 1px solid #f0a9ca;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #ffe4ef;
+  background: var(--brand-soft);
   padding: 5px 10px;
   color: var(--diary-pink-deep);
   font-size: 10px;
@@ -300,28 +301,162 @@
   font-size: 11px;
 }
 
+.featuredBandPicker {
+  margin-top: 18px;
+}
+
+.featuredBandsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.featuredBandsHeading h2 {
+  margin: 0;
+  color: var(--diary-pink-deep);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.featuredBandsHeading span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--brand-pale);
+  padding: 3px 9px;
+  color: var(--diary-pink-deep);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.featuredBandGrid {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featuredBandCard {
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  padding: 10px 12px;
+  color: var(--diary-ink);
+  font: inherit;
+  text-align: left;
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--brand) 24%, transparent);
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.featuredBandCard:hover {
+  transform: translateY(-1px);
+}
+
+.featuredBandCard:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-strong) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.featuredBandCard[aria-pressed="true"] {
+  border-color: var(--line-strong);
+  background: linear-gradient(135deg, var(--brand-soft), var(--brand-pale));
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--brand-strong) 34%, transparent);
+}
+
+.featuredBandNumber {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--diary-pink-deep);
+  font-family: "DotGothic16", monospace;
+  font-size: 13px;
+}
+
+.featuredBandCard[aria-pressed="true"] .featuredBandNumber {
+  background: var(--brand);
+  color: #fff;
+}
+
+.featuredBandCardText {
+  min-width: 0;
+  flex: 1;
+}
+
+.featuredBandCardName,
+.featuredBandCardMeta {
+  display: block;
+}
+
+.featuredBandCardName {
+  color: var(--diary-pink-deep);
+  font-family: "DotGothic16", monospace;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.featuredBandCardMeta {
+  margin-top: 4px;
+  color: var(--diary-muted);
+  font-size: 10px;
+}
+
+.featuredBandCardMark {
+  flex: none;
+  color: var(--diary-pink-deep);
+  font-family: "DotGothic16", monospace;
+  font-size: 20px;
+}
+
+.featuredBandPicker + .featuredBand {
+  margin-top: 26px;
+}
+
 .featuredBand {
   position: relative;
 }
 
 .featuredBand + .featuredBand {
   margin-top: 30px;
-  border-top: 1px dashed rgba(218, 105, 157, 0.38);
+  border-top: 1px dashed color-mix(in srgb, var(--brand-strong) 38%, transparent);
   padding-top: 28px;
 }
 
 .bandName {
   margin: 4px 0 0;
-  color: #c94d88;
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   font-size: 26px;
   line-height: 1.35;
-  text-shadow: 2px 2px 0 #ffd5e7;
+  text-shadow: 2px 2px 0 var(--brand-soft);
 }
 
 .songArea {
   position: relative;
   margin-top: 30px;
+}
+
+.emptyFeaturedSongs {
+  margin: 16px 0 0;
+  border: 1px dashed var(--line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  padding: 16px;
+  color: var(--diary-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .songLabel {
@@ -330,27 +465,27 @@
   top: -17px;
   left: 12px;
   transform: rotate(-2deg);
-  border: 1px solid #eda4c6;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: #ffe0ed;
+  background: var(--brand-soft);
   padding: 5px 11px;
-  color: #d95895;
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   font-size: 10px;
   letter-spacing: 0.04em;
-  box-shadow: 2px 2px 0 rgba(239, 149, 191, 0.32);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--brand) 32%, transparent);
 }
 
 .songMemo {
   position: relative;
   transform: rotate(0.6deg);
-  border: 1px solid #efabc9;
+  border: 1px solid var(--line);
   border-radius: 15px 20px 17px 13px;
   background:
-    radial-gradient(circle at 8px 8px, rgba(244, 158, 197, 0.16) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    #fff1f6;
+    radial-gradient(circle at 8px 8px, color-mix(in srgb, var(--brand) 16%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--brand-pale);
   padding: 28px 17px 15px;
-  box-shadow: 3px 4px 0 rgba(239, 157, 195, 0.28);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--brand) 28%, transparent);
 }
 
 .memoHeart {
@@ -363,13 +498,13 @@
   height: 35px;
   place-items: center;
   transform: rotate(8deg);
-  border: 2px solid #f29ac2;
+  border: 2px solid var(--brand);
   border-radius: 50% 48% 52% 45%;
-  background: #ffd8e8;
-  color: #dc5f99;
+  background: var(--brand-soft);
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   font-size: 21px;
-  box-shadow: 2px 3px 0 rgba(218, 85, 145, 0.22);
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--brand-strong) 22%, transparent);
 }
 
 .songMemoTitle {
@@ -395,8 +530,8 @@
   min-height: 37px;
   align-items: center;
   gap: 9px;
-  border-bottom: 1px dashed rgba(218, 105, 157, 0.32);
-  color: #8c4265;
+  border-bottom: 1px dashed color-mix(in srgb, var(--brand-strong) 32%, transparent);
+  color: var(--diary-ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -412,8 +547,8 @@
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: #ffd5e6;
-  color: #d95592;
+  background: var(--brand-soft);
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
 }
@@ -425,15 +560,15 @@
   justify-content: center;
   gap: 8px;
   margin-top: 24px;
-  border: 2px solid #ee93bc;
+  border: 2px solid var(--line-strong);
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff7fb 0 12%, #ffd7e8 13% 100%);
-  color: #cc4c88;
+  background: linear-gradient(180deg, var(--surface) 0 12%, var(--brand-soft) 13% 100%);
+  color: var(--diary-pink-deep);
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   box-shadow:
-    0 5px 0 #efa0c4,
+    0 5px 0 var(--brand),
     inset 0 2px 0 #fff;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
@@ -452,10 +587,10 @@
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid #f09dc3;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #fff6fa;
-  color: #e2649f;
+  background: var(--brand-pale);
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   font-size: 16px;
 }
@@ -463,11 +598,10 @@
 .noLive,
 .otherBandsSummary,
 .otherBandCard,
-.emptyOtherBands,
-.softButton {
-  border: 1px solid #efa8c9;
-  background: rgba(255, 251, 253, 0.94);
-  box-shadow: 3px 4px 0 rgba(239, 151, 193, 0.25);
+.emptyOtherBands {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--brand) 25%, transparent);
 }
 
 .noLive {
@@ -483,7 +617,7 @@
 
 .noLive h2 {
   margin: 14px 0 0;
-  color: #cc4e89;
+  color: var(--diary-pink-deep);
   font-size: 18px;
 }
 
@@ -506,7 +640,7 @@
   gap: 12px;
   border-radius: 18px;
   padding: 12px 16px;
-  color: #c94f89;
+  color: var(--diary-pink-deep);
   font-size: 13px;
   font-weight: 700;
   list-style: none;
@@ -572,10 +706,10 @@
   height: 42px;
   flex: none;
   place-items: center;
-  border: 1px solid #efacd0;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #ffedf5;
-  color: #d95492;
+  background: var(--brand-pale);
+  color: var(--diary-pink-deep);
 }
 
 .otherBandText {
@@ -592,7 +726,7 @@
 }
 
 .otherBandName {
-  color: #c94e89;
+  color: var(--diary-pink-deep);
   font-family: "DotGothic16", monospace;
   font-size: 15px;
 }
@@ -618,31 +752,6 @@
   text-align: center;
 }
 
-.quickActions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px;
-  margin-top: 26px;
-}
-
-.softButton {
-  display: flex;
-  min-height: 49px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border-radius: 17px;
-  color: #ca4e89;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 150ms ease;
-}
-
-.softButton:hover {
-  transform: translateY(-2px);
-}
-
 @media (max-width: 380px) {
   .header {
     padding-right: 48px;
@@ -650,8 +759,8 @@
   }
 
   .title {
-    font-size: 24px;
-    -webkit-text-stroke-width: 4px;
+    font-size: 21px;
+    -webkit-text-stroke-width: 3px;
   }
 
   .titleHeart {
@@ -700,8 +809,7 @@
 @media (prefers-reduced-motion: reduce) {
   .logoutButton,
   .bandButton,
-  .otherBandCard,
-  .softButton {
+  .otherBandCard {
     transition: none;
   }
 }

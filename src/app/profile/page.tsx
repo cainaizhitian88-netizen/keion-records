@@ -11,11 +11,11 @@ export default async function ProfilePage() {
   if (!viewer) redirect("/");
 
   return (
-    <AppShell>
+    <AppShell theme={viewer.theme}>
       <PreviewBanner />
       <SubpageHeader eyebrow="MY PROFILE" title="マイページ" sticky />
       <section className="content-surface px-5 pb-9 pt-7">
-        <div className="game-card p-5"><ProfileForm displayName={viewer.displayName} grade={viewer.grade} email={viewer.email} /></div>
+        <div className="game-card p-5"><ProfileForm displayName={viewer.displayName} grade={viewer.grade} email={viewer.email} theme={viewer.theme} /></div>
       </section>
       <BottomNav active="profile" />
     </AppShell>

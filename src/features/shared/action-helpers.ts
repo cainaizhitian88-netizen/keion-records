@@ -25,6 +25,8 @@ export function messageForError(message: string) {
     suggestion_owner_only: "自分が追加した曲だけ削除できます。",
     invalid_member: "対象のメンバーが見つかりません。",
     invalid_spotify_url: "Spotifyの曲ページのリンクを確認してください。",
+    invalid_song_order: "曲の追加・削除が反映されている可能性があります。画面を再読み込みして、もう一度並べ替えてください。",
+    too_many_songs: "一度に並べ替えられる曲は100曲までです。",
   };
 
   return knownMessages[message] ?? "処理に失敗しました。少し時間をおいて、もう一度お試しください。";

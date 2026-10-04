@@ -22,6 +22,7 @@ export type Database = {
           id: string;
           display_name: string;
           grade: string;
+          theme_color: string;
           created_at: string;
           updated_at: string;
         };
@@ -29,12 +30,14 @@ export type Database = {
           id: string;
           display_name: string;
           grade?: string;
+          theme_color?: string;
           created_at?: string;
           updated_at?: string;
         };
         Update: {
           display_name?: string;
           grade?: string;
+          theme_color?: string;
           updated_at?: string;
         };
         Relationships: Relationship[];
@@ -224,6 +227,18 @@ export type Database = {
           p_spotify_url: string | null;
         };
         Returns: string;
+      };
+      add_confirmed_song: {
+        Args: {
+          p_band_id: string;
+          p_title: string;
+          p_spotify_url: string | null;
+        };
+        Returns: string;
+      };
+      reorder_band_songs: {
+        Args: { p_band_id: string; p_song_ids: string[] };
+        Returns: undefined;
       };
       delete_song_suggestion: {
         Args: { p_suggestion_id: string };

@@ -20,7 +20,6 @@ export type DemoBand = {
   confirmedSongs: { id: string; title: string; spotifyUrl: string | null }[];
   wantedSongs: { id: string; title: string; spotifyUrl: string | null; isMine: boolean }[];
   members: DemoMember[];
-  accent: "pink" | "coral";
 };
 
 export const demoViewer = {
@@ -28,6 +27,7 @@ export const demoViewer = {
   displayName: "さくら",
   grade: "2回生",
   email: "sakura@example.com",
+  theme: "pink" as const,
 };
 
 export const demoBands: DemoBand[] = [
@@ -57,7 +57,6 @@ export const demoBands: DemoBand[] = [
       { id: "member-3", userId: "demo-yui", name: "ゆい", grade: "1回生", role: "member", instrument: "ベース" },
       { id: "member-4", userId: "demo-haru", name: "はる", grade: "2回生", role: "member", instrument: "ドラム" },
     ],
-    accent: "pink",
   },
   {
     id: "blue-notes",
@@ -82,7 +81,6 @@ export const demoBands: DemoBand[] = [
       { id: "member-8", userId: "demo-mio", name: "みお", grade: "2回生", role: "member", instrument: "ベース" },
       { id: "member-9", userId: "demo-sora", name: "そら", grade: "1回生", role: "member", instrument: "ドラム" },
     ],
-    accent: "coral",
   },
 ];
 

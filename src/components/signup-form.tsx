@@ -16,7 +16,8 @@ export function SignupForm() {
     <form action={action} className="mt-7 space-y-4" noValidate>
       <div className="space-y-2">
         <label className="block text-sm font-semibold" htmlFor="displayName">名前</label>
-        <input className={inputClass} id="displayName" name="displayName" placeholder="バンド さくら" autoComplete="name" required />
+        <input aria-describedby="display-name-help" className={inputClass} id="displayName" name="displayName" placeholder="バンド さくら" autoComplete="name" required />
+        <p className="text-xs leading-5 text-[var(--muted)]" id="display-name-help">♡ みんなが分かる名前で記入してね</p>
       </div>
       <div className="space-y-2">
         <label className="block text-sm font-semibold" htmlFor="grade">学年</label>
