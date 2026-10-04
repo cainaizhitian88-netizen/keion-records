@@ -1,6 +1,7 @@
 export const BAND_PART_OPTIONS = [
   "ボーカル",
-  "ギター",
+  "バッキングギター",
+  "リードギター",
   "ベース",
   "ドラム",
   "キーボード",
@@ -9,15 +10,22 @@ export const BAND_PART_OPTIONS = [
 export type BandPartOption = (typeof BAND_PART_OPTIONS)[number];
 
 const BAND_PART_DISPLAY_ORDER: readonly BandPartOption[] = [
-  "ギター",
+  "バッキングギター",
+  "リードギター",
   "ベース",
   "ドラム",
   "キーボード",
   "ボーカル",
 ];
 
+const LEGACY_BAND_PART_OPTIONS = ["ギター"] as const;
+
 export function isBandPartOption(value: string): value is BandPartOption {
   return BAND_PART_OPTIONS.some((option) => option === value);
+}
+
+function isLegacyBandPartOption(value: string) {
+  return LEGACY_BAND_PART_OPTIONS.some((option) => option === value);
 }
 
 export function orderBandParts(values: string[]) {
@@ -31,6 +39,8 @@ export function parseBandParts(value: string) {
 
   return {
     selected: BAND_PART_OPTIONS.filter((option) => parts.includes(option)),
-    other: parts.filter((part) => !isBandPartOption(part)).join("・"),
+    other: parts
+      .filter((part) => !isBandPartOption(part) && !isLegacyBandPartOption(part))
+      .join("・"),
   };
 }

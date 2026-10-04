@@ -48,7 +48,7 @@ export const demoBands: DemoBand[] = [
     liveVenue: "学生ホール",
     role: "代表者",
     memberCount: 4,
-    myInstrument: "ギター",
+    myInstrument: "リードギター",
     confirmedSongs: [
       { id: "song-1", title: "風吹けば恋", spotifyUrl: null },
       { id: "song-2", title: "拝啓、少年よ", spotifyUrl: "https://open.spotify.com/track/0aaZG5azeJei81A2WptwC8" },
@@ -73,7 +73,7 @@ export const demoBands: DemoBand[] = [
       { id: "idea-4", title: "群青", spotifyUrl: null, isMine: false },
     ],
     members: [
-      { id: "member-1", userId: "demo-sakura", name: "さくら", grade: "2回生", role: "representative", instrument: "ギター" },
+      { id: "member-1", userId: "demo-sakura", name: "さくら", grade: "2回生", role: "representative", instrument: "リードギター" },
       { id: "member-2", userId: "demo-ren", name: "れん", grade: "3回生", role: "member", instrument: "ボーカル" },
       { id: "member-3", userId: "demo-yui", name: "ゆい", grade: "1回生", role: "member", instrument: "ベース" },
       { id: "member-4", userId: "demo-haru", name: "はる", grade: "2回生", role: "member", instrument: "ドラム" },
@@ -99,7 +99,7 @@ export const demoBands: DemoBand[] = [
     members: [
       { id: "member-5", userId: "demo-aoi", name: "あおい", grade: "4回生", role: "representative", instrument: "ボーカル" },
       { id: "member-6", userId: "demo-sakura", name: "さくら", grade: "2回生", role: "member", instrument: "キーボード" },
-      { id: "member-7", userId: "demo-kai", name: "かい", grade: "3回生", role: "member", instrument: "ギター" },
+      { id: "member-7", userId: "demo-kai", name: "かい", grade: "3回生", role: "member", instrument: "バッキングギター" },
       { id: "member-8", userId: "demo-mio", name: "みお", grade: "2回生", role: "member", instrument: "ベース" },
       { id: "member-9", userId: "demo-sora", name: "そら", grade: "1回生", role: "member", instrument: "ドラム" },
     ],

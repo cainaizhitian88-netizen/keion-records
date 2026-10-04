@@ -57,7 +57,7 @@
 | band_id | バンドID |
 | user_id | 利用者ID |
 | role | `member` または `representative` |
-| instrument | このバンドでのパート。複数の場合は `ギター・ボーカル` のように区切って保存 |
+| instrument | このバンドでのパート。複数の場合は `リードギター・ボーカル` のように区切って保存 |
 | joined_at | 参加日時 |
 | updated_at | 更新日時 |
 
