@@ -139,6 +139,48 @@ export type Database = {
         };
         Relationships: Relationship[];
       };
+      band_past_lives: {
+        Row: {
+          id: string;
+          band_id: string;
+          live_name: string | null;
+          live_venue: string | null;
+          live_dates: string[];
+          archive_key: string;
+          archived_at: string;
+        };
+        Insert: {
+          id?: string;
+          band_id: string;
+          live_name?: string | null;
+          live_venue?: string | null;
+          live_dates: string[];
+          archive_key: string;
+          archived_at?: string;
+        };
+        Update: never;
+        Relationships: Relationship[];
+      };
+      band_past_songs: {
+        Row: {
+          id: string;
+          past_live_id: string;
+          title: string;
+          spotify_url: string | null;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          past_live_id: string;
+          title: string;
+          spotify_url?: string | null;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: never;
+        Relationships: Relationship[];
+      };
       song_suggestions: {
         Row: {
           id: string;
@@ -239,6 +281,10 @@ export type Database = {
       reorder_band_songs: {
         Args: { p_band_id: string; p_song_ids: string[] };
         Returns: undefined;
+      };
+      archive_completed_band_setlist: {
+        Args: { p_band_id: string };
+        Returns: boolean;
       };
       delete_song_suggestion: {
         Args: { p_suggestion_id: string };

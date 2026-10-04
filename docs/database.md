@@ -88,6 +88,31 @@
 | submitted_by | 登録したメンバーの所属ID。本人による編集・削除判定にだけ使用 |
 | created_at | 作成日時 |
 
+### band_past_lives
+
+| 項目 | 内容 |
+| --- | --- |
+| id | 過去ライブID |
+| band_id | 対象バンドID |
+| live_name | 保存時点のライブ名。任意 |
+| live_venue | 保存時点の会場。任意 |
+| live_dates | 保存時点の出演日一覧 |
+| archive_key | 同じライブの二重保存を防ぐ識別値 |
+| archived_at | 過去曲へ移した日時 |
+
+### band_past_songs
+
+| 項目 | 内容 |
+| --- | --- |
+| id | 過去曲ID |
+| past_live_id | 対象の過去ライブID |
+| title | 保存時点の曲名 |
+| spotify_url | 保存時点のSpotify曲ページURL。任意 |
+| sort_order | 保存時点の演奏順 |
+| created_at | 元の「やる曲」を追加した日時 |
+
+最後の出演日の翌日以降にバンド詳細を開いたとき、専用のDatabase Functionがライブ情報と「やる曲」を同じトランザクションで保存し、保存成功後だけ現在の `band_songs` を空にする。過去ライブと過去曲は所属メンバーだけが閲覧でき、画面から直接追加・変更・削除はできない。
+
 ### band_invites
 
 | 項目 | 内容 |

@@ -17,6 +17,7 @@ import { ExpandableDetailSection } from "@/components/expandable-detail-section"
 import { ConfirmSubmitButton } from "@/components/form-parts";
 import { MusicIcon, TrashIcon } from "@/components/icons";
 import { SpotifyLinkButton } from "@/components/spotify-link-button";
+import { formatLiveDateSchedule } from "@/lib/live-dates";
 
 function ConfirmedSongsSection({
   bandId,
@@ -45,6 +46,51 @@ function ConfirmedSongsSection({
         <p className="game-note px-4 py-5 text-center text-sm text-[var(--muted)]">まだやる曲は決まっていません。</p>
       )}
       {isRepresentative ? <ConfirmedSongForm bandId={bandId} /> : null}
+    </ExpandableDetailSection>
+  );
+}
+
+function PastSongsSection({ pastLives }: { pastLives: BandDetail["pastLives"] }) {
+  const songCount = pastLives.reduce((total, pastLive) => total + pastLive.songs.length, 0);
+
+  return (
+    <ExpandableDetailSection
+      className="mt-5"
+      count={`${songCount}曲`}
+      description="終了したライブのセットリスト"
+      title="過去にやった曲"
+      titleId="past-songs-title"
+    >
+      {pastLives.length ? (
+        <div className="space-y-4">
+          {pastLives.map((pastLive) => (
+            <section className="rounded-[18px] border border-[var(--line)] bg-[var(--brand-pale)] p-4" key={pastLive.id}>
+              <div className="border-b border-dashed border-[var(--line)] pb-3">
+                <h3 className="font-pixel text-base text-[var(--brand-strong)]">
+                  {pastLive.liveName || "ライブ名未設定"}
+                </h3>
+                <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                  {formatLiveDateSchedule(pastLive.liveDates)}
+                  {pastLive.liveVenue ? ` · ${pastLive.liveVenue}` : ""}
+                </p>
+              </div>
+              <ol className="mt-3 space-y-3">
+                {pastLive.songs.map((song, index) => (
+                  <li className="rounded-[14px] border border-[var(--line)] bg-white px-3.5 py-3" key={song.id}>
+                    <div className="flex items-center gap-3">
+                      <span className="game-icon-tile h-9 w-9 shrink-0 text-xs font-bold">{index + 1}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-semibold">{song.title}</span>
+                    </div>
+                    <SpotifyLinkButton spotifyUrl={song.spotifyUrl} title={song.title} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <p className="game-note px-4 py-5 text-center text-sm text-[var(--muted)]">まだ過去のセットリストはありません。</p>
+      )}
     </ExpandableDetailSection>
   );
 }
@@ -205,6 +251,7 @@ export function BandDetailContent({ band, pageError }: { band: BandDetail; pageE
         </p>
       ) : null}
       <ConfirmedSongsSection bandId={band.id} isRepresentative={isRepresentative} songs={band.confirmedSongs} />
+      <PastSongsSection pastLives={band.pastLives} />
       <WantedSongsSection bandId={band.id} songs={band.wantedSongs} />
       <MembersSection bandId={band.id} isRepresentative={isRepresentative} members={band.members} />
       <MembershipSettings bandId={band.id} instrument={band.myInstrument} isRepresentative={isRepresentative} />

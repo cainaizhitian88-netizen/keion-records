@@ -8,10 +8,20 @@ export type BandSummary = {
   confirmedSongs: { id: string; title: string; spotifyUrl: string | null }[];
 };
 
+export type PastLive = {
+  id: string;
+  liveName: string | null;
+  liveVenue: string | null;
+  liveDates: string[];
+  archivedAt: string;
+  songs: { id: string; title: string; spotifyUrl: string | null }[];
+};
+
 export type BandDetail = BandSummary & {
   description: string;
   role: "代表者" | "一般メンバー";
   memberCount: number;
+  pastLives: PastLive[];
   wantedSongs: { id: string; title: string; spotifyUrl: string | null; isMine: boolean }[];
   members: {
     id: string;

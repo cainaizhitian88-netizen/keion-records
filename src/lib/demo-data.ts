@@ -18,6 +18,14 @@ export type DemoBand = {
   memberCount: number;
   myInstrument: string;
   confirmedSongs: { id: string; title: string; spotifyUrl: string | null }[];
+  pastLives: {
+    id: string;
+    liveName: string | null;
+    liveVenue: string | null;
+    liveDates: string[];
+    archivedAt: string;
+    songs: { id: string; title: string; spotifyUrl: string | null }[];
+  }[];
   wantedSongs: { id: string; title: string; spotifyUrl: string | null; isMine: boolean }[];
   members: DemoMember[];
 };
@@ -45,6 +53,19 @@ export const demoBands: DemoBand[] = [
       { id: "song-1", title: "風吹けば恋", spotifyUrl: null },
       { id: "song-2", title: "拝啓、少年よ", spotifyUrl: "https://open.spotify.com/track/0aaZG5azeJei81A2WptwC8" },
     ],
+    pastLives: [
+      {
+        id: "past-live-1",
+        liveName: "冬の定期ライブ",
+        liveVenue: "学生ホール",
+        liveDates: ["2025-12-20"],
+        archivedAt: "2025-12-21T00:00:00.000Z",
+        songs: [
+          { id: "past-song-1", title: "小さな恋のうた", spotifyUrl: null },
+          { id: "past-song-2", title: "若者のすべて", spotifyUrl: "https://open.spotify.com/track/5dH4asCl80Mvbsoz6zJVyZ" },
+        ],
+      },
+    ],
     wantedSongs: [
       { id: "idea-1", title: "若者のすべて", spotifyUrl: "https://open.spotify.com/track/5dH4asCl80Mvbsoz6zJVyZ", isMine: true },
       { id: "idea-2", title: "小さな恋のうた", spotifyUrl: null, isMine: false },
@@ -69,6 +90,7 @@ export const demoBands: DemoBand[] = [
     memberCount: 5,
     myInstrument: "キーボード",
     confirmedSongs: [],
+    pastLives: [],
     wantedSongs: [
       { id: "idea-5", title: "丸の内サディスティック", spotifyUrl: null, isMine: false },
       { id: "idea-6", title: "接吻", spotifyUrl: null, isMine: true },

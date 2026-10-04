@@ -82,6 +82,7 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
       memberCount: band.memberCount,
       myInstrument: band.myInstrument,
       confirmedSongs: band.confirmedSongs,
+      pastLives: band.pastLives,
       wantedSongs: band.wantedSongs,
       members: band.members,
     };
@@ -98,7 +99,15 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
   if (membershipError) throw membershipError;
   if (!viewerMembership) return null;
 
-  const [bandResult, liveDatesResult, membersResult, songsResult, suggestionsResult] = await Promise.all([
+  const { error: archiveError } = await supabase.rpc("archive_completed_band_setlist", {
+    p_band_id: bandId,
+  });
+
+  if (archiveError && archiveError.code !== "PGRST202" && archiveError.code !== "42883") {
+    throw archiveError;
+  }
+
+  const [bandResult, liveDatesResult, membersResult, songsResult, suggestionsResult, pastLivesResult] = await Promise.all([
     supabase.from("bands").select("id, name, description, live_name, live_venue").eq("id", bandId).maybeSingle(),
     supabase.from("band_live_dates").select("live_date").eq("band_id", bandId).order("live_date"),
     supabase.from("band_members").select("id, user_id, role, instrument").eq("band_id", bandId).order("joined_at"),
@@ -108,6 +117,11 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
       .eq("band_id", bandId)
       .order("sort_order"),
     supabase.rpc("list_song_suggestions", { p_band_id: bandId }),
+    supabase
+      .from("band_past_lives")
+      .select("id, live_name, live_venue, live_dates, archived_at")
+      .eq("band_id", bandId)
+      .order("archived_at", { ascending: false }),
   ]);
 
   if (bandResult.error) throw bandResult.error;
@@ -115,6 +129,7 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
   if (membersResult.error) throw membersResult.error;
   if (songsResult.error) throw songsResult.error;
   if (suggestionsResult.error) throw suggestionsResult.error;
+  if (pastLivesResult.error) throw pastLivesResult.error;
   if (!bandResult.data) return null;
 
   const memberRows = membersResult.data ?? [];
@@ -124,6 +139,17 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
     : { data: [], error: null };
 
   if (profilesResult.error) throw profilesResult.error;
+
+  const pastLiveIds = (pastLivesResult.data ?? []).map((pastLive) => pastLive.id);
+  const pastSongsResult = pastLiveIds.length
+    ? await supabase
+      .from("band_past_songs")
+      .select("id, past_live_id, title, spotify_url, sort_order")
+      .in("past_live_id", pastLiveIds)
+      .order("sort_order")
+    : { data: [], error: null };
+
+  if (pastSongsResult.error) throw pastSongsResult.error;
 
   return {
     id: bandResult.data.id,
@@ -139,6 +165,20 @@ export async function getBandDetail(bandId: string, userId: string): Promise<Ban
       id: song.id,
       title: song.title,
       spotifyUrl: song.spotify_url,
+    })),
+    pastLives: (pastLivesResult.data ?? []).map((pastLive) => ({
+      id: pastLive.id,
+      liveName: pastLive.live_name,
+      liveVenue: pastLive.live_venue,
+      liveDates: normalizeLiveDates(pastLive.live_dates),
+      archivedAt: pastLive.archived_at,
+      songs: (pastSongsResult.data ?? [])
+        .filter((song) => song.past_live_id === pastLive.id)
+        .map((song) => ({
+          id: song.id,
+          title: song.title,
+          spotifyUrl: song.spotify_url,
+        })),
     })),
     wantedSongs: (suggestionsResult.data ?? []).map((suggestion) => ({
       id: suggestion.id,
