@@ -15,7 +15,8 @@
 - 招待コードによるバンドへの参加
 - Spotify APIを活用した楽曲検索
 
-##実際の画面
+## 実際の画面
+
 <img width="432" height="742" alt="けいおんレコーズ１" src="https://github.com/user-attachments/assets/768a4242-2a01-404a-9aef-6502ce925b6f" />
 
 
